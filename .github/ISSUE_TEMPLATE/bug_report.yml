@@ -1,0 +1,56 @@
+name: Bug report
+description: 报告一个问题（部署失败、索引异常、缓存行为异常等）
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈！提交前请先搜索是否已有同类 Issue，并**不要粘贴任何密钥、Token 或账号 ID**。
+  - type: input
+    id: url
+    attributes:
+      label: 访问地址或 Worker 名称
+      placeholder: https://your-worker.example.workers.dev/index.json
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: 发生了什么
+      description: 实际现象、报错信息、HTTP 状态码或截图
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期望行为
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: 复现步骤
+      placeholder: |
+        1. 打开 ...
+        2. 请求 ...
+        3. 看到 ...
+  - type: dropdown
+    id: deploy-method
+    attributes:
+      label: 部署方式
+      options:
+        - Deploy to Cloudflare 按钮
+        - cf deploy 手动部署
+        - Workers API / 其他
+        - 本地 cf dev
+  - type: input
+    id: node-version
+    attributes:
+      label: Node.js 版本
+      placeholder: "22.x / 24.x"
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 确认
+      options:
+        - label: 我已搜索过已有 Issue
+          required: true
+        - label: 我确认内容中不含密钥、Token、个人域名或账号 ID
+          required: true

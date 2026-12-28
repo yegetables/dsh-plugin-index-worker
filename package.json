@@ -1,0 +1,26 @@
+{
+  "name": "dsh-plugin-index-worker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Access-triggered dynamic DSH plugin index on Cloudflare Workers + KV",
+  "license": "SEE LICENSE IN LICENSE",
+  "type": "module",
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "scripts": {
+    "dev": "cf dev",
+    "build": "cf build",
+    "deploy": "cf deploy",
+    "typecheck": "tsc",
+    "test": "node test/run.mjs"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "^2.2.3",
+    "@cloudflare/workers-types": "^5.20261223.1",
+    "@deepseek-ai/dsh-plugin-market-index": "0.4.0-rc.1",
+    "cf": "^1.4.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}
